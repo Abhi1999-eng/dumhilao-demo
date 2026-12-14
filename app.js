@@ -483,6 +483,15 @@ const lineTl = (tl, lines, t0, gap, stay, keepLast = true) => {
   });
 };
 
+/* A product lands inside the story: the pack spins in, then its name, then the chips. */
+const spotIn = (tl, el, t, from = { x: -260, y: 160 }) => {
+  tl.set(el, { visibility: 'visible' }, t)
+    .fromTo(el.querySelector('.pk'), { x: from.x, y: from.y, rotationY: -540, rotation: -35, scale: .3, autoAlpha: 0 },
+      { x: 0, y: 0, rotationY: 0, rotation: -4, scale: 1, autoAlpha: 1, duration: 1, ease: 'back.out(1.4)' }, t)
+    .fromTo(el.querySelectorAll('.spot-txt > :not(.chips)'), { y: 40, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: .1, duration: .4, ease: 'power3.out' }, t + .4)
+    .fromTo(el.querySelectorAll('.chips li'), { scale: 0, rotation: () => R(-30, 30) }, { scale: 1, rotation: 0, stagger: .1, duration: .4, ease: 'back.out(3)' }, t + .7);
+};
+
 /* progress bar */
 ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => $('#bone-fill').style.transform = `scaleX(${s.progress})` });
 
@@ -528,11 +537,15 @@ const bowl = new Bowl($('#kibble'), $('.kaur-dog'), $('.pour'));
 gsap.set('.pour', { y: -320, rotation: 150 });
 const kTl = gsap.timeline({
   scrollTrigger: {
-    trigger: '#kaur', start: 'top top', end: '+=280%', scrub: 1, pin: true,
-    onUpdate: s => { bowl.target = Math.round(clamp((s.progress - .3) / .45) * bowl.max); }
+    trigger: '#kaur', start: 'top top', end: '+=380%', scrub: 1, pin: true,
+    onUpdate: s => { bowl.target = Math.round(clamp((s.progress - .22) / .38) * bowl.max); }
   }
 });
-lineTl(kTl, $$('#kaur .line'), 0, 1.1, .5);
+const kLines = $$('#kaur .line');
+lineTl(kTl, kLines, 0, 1.1, .5);
+kTl.to(kLines[3], { autoAlpha: 0, y: -60, filter: 'blur(12px)', duration: .4, ease: 'power2.in' }, 4.5);
+spotIn(kTl, $('#kaur .spot'), 4.8);
+kTl.to({}, { duration: .9 });
 kTl.fromTo('.giant', { scale: .3, rotation: -12, autoAlpha: 0 }, { scale: 1.2, rotation: 4, autoAlpha: 1, duration: 4.4, ease: 'none' }, 0)
    .to('.pour', { y: 0, rotation: 140, duration: .5, ease: 'back.out(1.6)' }, 1.5)
    .to('.pour', { rotation: 160, duration: 1.5, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 2)
@@ -546,7 +559,7 @@ const hz = gsap.to(track, {
     trigger: '#bachpan', start: 'top top', end: () => '+=' + (track.scrollWidth - innerWidth) * 1.3, pin: true, scrub: 1, invalidateOnRefresh: true,
     onUpdate: s => {
       const p = s.progress;
-      $('#year').textContent = Math.round(2014 + p * 9);
+      $('#year').textContent = Math.round(2014 + clamp(p / .75) * 9);
       gsap.set(hzDog, { scaleX: (s.direction < 0 ? -1 : 1) * (.62 + p * .5), scaleY: .62 + p * .5, transformOrigin: '50% 100%', xPercent: -50 });
       hzDog.classList.toggle('pup', p < .3);
       hzDog.classList.remove('idle'); clearTimeout(stopT); stopT = setTimeout(() => hzDog.classList.add('idle'), 140);
@@ -558,6 +571,10 @@ gsap.set(hzDog, { xPercent: -50, scale: .62, transformOrigin: '50% 100%' });
 $$('.panel').forEach(panel => {
   gsap.fromTo(panel.querySelector('.pword'), { xPercent: 30 }, { xPercent: -40, ease: 'none', scrollTrigger: { trigger: panel, containerAnimation: hz, start: 'left right', end: 'right left', scrub: true } });
   gsap.fromTo(panel.querySelector('.prop'), { y: 300, rotation: -50, scale: .3 }, { y: 0, rotation: 0, scale: 1, ease: 'back.out(1.8)', scrollTrigger: { trigger: panel, containerAnimation: hz, start: 'left 80%', end: 'left 20%', scrub: 1 } });
+  const chips = panel.querySelectorAll('.chips li');
+  if (chips.length) gsap.fromTo(chips, { scale: 0, rotation: () => R(-40, 40) }, { scale: 1, rotation: 0, stagger: .08, ease: 'back.out(3)', scrollTrigger: { trigger: panel, containerAnimation: hz, start: 'left 55%', end: 'left 10%', scrub: 1 } });
+  const pk = panel.querySelector('.prop-pack .pk');
+  if (pk) gsap.fromTo(pk, { rotationY: -720 }, { rotationY: 0, ease: 'power2.out', scrollTrigger: { trigger: panel, containerAnimation: hz, start: 'left right', end: 'left 20%', scrub: 1 } });
   gsap.fromTo(panel.querySelectorAll('h3 .ch'), { y: () => R(-200, 200), x: () => R(-80, 80), rotation: () => R(-90, 90), autoAlpha: 0 }, { y: 0, x: 0, rotation: 0, autoAlpha: 1, stagger: .01, ease: 'power3.out', scrollTrigger: { trigger: panel, containerAnimation: hz, start: 'left 75%', end: 'left 15%', scrub: 1 } });
 });
 
@@ -645,17 +662,17 @@ let boomed = false;
 gsap.set(wpAuto, { x: '75vw' });
 const wTl = gsap.timeline({
   scrollTrigger: {
-    trigger: '#wapsi', start: 'top top', end: '+=340%', scrub: 1, pin: true,
+    trigger: '#wapsi', start: 'top top', end: '+=460%', scrub: 1, pin: true,
     onUpdate: s => {
-      const p = s.progress;
-      wpAuto.classList.toggle('drive', p > .12 && p < .34);
-      wpSit.classList.toggle('perk', p > .2); wpSit.classList.toggle('droop', p <= .2);
-      wpSit.classList.toggle('lookup', p > .2);
-      wpStand.classList.toggle('run', p > .5 && p < .66);
-      wpStand.classList.toggle('wagfast', p > .4);
-      wpStand.classList.toggle('happy', p > .4);
-      fest.w.petals = p > .66 ? 1.4 : 0;
-      if (p > .68 && !boomed) {
+      const T = s.progress * wTl.duration(); // timeline seconds, so the cues stay put if the pin grows
+      wpAuto.classList.toggle('drive', T > .8 && T < 2.3);
+      wpSit.classList.toggle('perk', T > 1.4); wpSit.classList.toggle('droop', T <= 1.4);
+      wpSit.classList.toggle('lookup', T > 1.4);
+      wpStand.classList.toggle('run', T > 3 && T < 3.9);
+      wpStand.classList.toggle('wagfast', T > 2.6);
+      wpStand.classList.toggle('happy', T > 2.6);
+      fest.w.petals = T > 4.4 ? 1.4 : 0;
+      if (T > 4.4 && !boomed) {
         boomed = true;
         const r = $('.aayi').getBoundingClientRect();
         for (let i = 0; i < 5; i++) setTimeout(() => {
@@ -664,7 +681,7 @@ const wTl = gsap.timeline({
         }, i * 180);
         gsap.fromTo('#wapsi', { x: -14 }, { x: 0, duration: .8, ease: 'elastic.out(1,.2)', clearProps: 'x' });
       }
-      if (p < .6) boomed = false;
+      if (T < 4) boomed = false;
     }
   }
 });
@@ -684,6 +701,9 @@ wTl.to(wpAuto, { x: 0, duration: 1.3, ease: 'power2.out' }, .7)
    .to('.aayi', { autoAlpha: 0, y: -80, duration: .5 }, 5.6)
    .to({}, { duration: .6 });
 wTl.fromTo(wLines[2], { autoAlpha: 0, y: 60, filter: 'blur(12px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: .5, ease: 'power3.out' }, 5.8);
+wTl.to(wLines[2], { autoAlpha: 0, y: -60, filter: 'blur(12px)', duration: .4, ease: 'power2.in' }, 7.2);
+spotIn(wTl, $('#wapsi .spot'), 7.5, { x: 300, y: 380 });
+wTl.to({}, { duration: .9 });
 
 /* Created after every pin above them, so their positions count the pin spacing. */
 /* ---------- chapter cards ---------- */
