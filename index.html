@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dum Hilao · Laddoo ki kahani (a concept by Scaleqode)</title>
+<meta name="description" content="A concept site by Scaleqode. A made-up pet food brand told as one story: a pup found in the rain, the girl who took him home, and the eleven years between. Drawn in code, no video.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1524">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%23ff9f1c'%3E%3Cellipse cx='16' cy='21' rx='7' ry='6'/%3E%3Cellipse cx='7.5' cy='13' rx='3' ry='3.8'/%3E%3Cellipse cx='13' cy='8' rx='3' ry='3.8'/%3E%3Cellipse cx='19' cy='8' rx='3' ry='3.8'/%3E%3Cellipse cx='24.5' cy='13' rx='3' ry='3.8'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="loading">
+
+<div id="loader" aria-hidden="true">
+  <div class="ld-paws"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="ld-word">Dum Hilao</p>
+  <p class="ld-count"><span id="ldn">0</span>%</p>
+  <p class="ld-note">Ek kahani load ho rahi hai</p>
+</div>
+
+<canvas id="trail" aria-hidden="true"></canvas>
+<div id="bone" aria-hidden="true"><div id="bone-fill"></div></div>
+
+<header class="top">
+  <a class="logo" href="#baarish" aria-label="Dum Hilao, back to the start">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="21" rx="7" ry="6"/><ellipse cx="7.5" cy="13" rx="3" ry="3.8"/><ellipse cx="13" cy="8" rx="3" ry="3.8"/><ellipse cx="19" cy="8" rx="3" ry="3.8"/><ellipse cx="24.5" cy="13" rx="3" ry="3.8"/></svg>
+    Dum Hilao
+  </a>
+  <a class="concept" href="https://scaleqode.com/?ref=dumhilao" target="_blank" rel="noopener">Concept by Scaleqode</a>
+</header>
+
+<main>
+
+<!-- 01 BAARISH -->
+<section id="baarish" class="chap">
+  <canvas class="wx" id="rain"></canvas>
+  <div class="flash"></div>
+  <div class="ground"></div>
+  <div class="stage">
+    <div class="st-scooter" data-svg="scooter"></div>
+    <div class="dog pup shiver st-pup" data-svg="dogStand"></div>
+    <div class="mini st-mini" data-svg="mini"></div>
+  </div>
+  <div class="story">
+    <p class="kicker">01 · Baarish</p>
+    <h1 class="split hero-h">Har kahani ek dum hilane se shuru hoti hai.</h1>
+    <div class="lines">
+      <p class="line">July 2014. Raat ke gyarah baje. Mini tuition se laut rahi thi.<span>July 2014, eleven at night. Mini was walking home from tuition.</span></p>
+      <p class="line">Gali ke scooter ke paas kuch kaanp raha tha.<span>Next to a parked scooter, something was shivering.</span></p>
+      <p class="line">Mini ne apna peela chhata jhuka diya. Khud bheeg gayi.<span>Mini tipped her yellow umbrella over it and got soaked herself.</span></p>
+      <p class="line">Ek chhoti si dum, pehli baar, hili.<span>A tiny tail wagged, for the first time.</span></p>
+    </div>
+  </div>
+  <p class="hint"><span>scroll karo</span><i></i></p>
+</section>
+
+<section class="card" style="--cbg:#ff9f1c;--cfg:#16120e">
+  <div class="card-in"><span class="card-n">02</span><h2 class="card-t split">Pehla Kaur</h2><p class="card-e">The first bite</p></div>
+</section>
+
+<!-- 02 PEHLA KAUR -->
+<section id="kaur" class="chap">
+  <div class="lamp"></div>
+  <p class="giant" aria-hidden="true">PEHLA KAUR</p>
+  <canvas class="wx" id="kibble" aria-label="A bowl filling with food. Click to spill more."></canvas>
+  <div class="pour" data-svg="packTilt"></div>
+  <div class="dog pup kaur-dog" data-svg="dogStand"></div>
+  <div class="story">
+    <p class="kicker">02 · Pehla kaur</p>
+    <div class="lines">
+      <p class="line">Ghar pe Maa ne ek baar dekha, aur tauliya le aayi.<span>Ma took one look and fetched a towel.</span></p>
+      <p class="line">Mini ne apni roti aage kar di.<span>Mini held out her own roti.</span></p>
+      <p class="line">Maa boli: roti nahi. Iska apna khaana hoga, apni katori mein.<span>Ma said: not roti. He gets his own food, in his own bowl.</span></p>
+      <p class="line">Naam pada Laddoo. Gol tha, aur meetha.<span>They named him Laddoo. Round, and sweet.</span></p>
+    </div>
+  </div>
+  <p class="tap-hint">katori pe click karo</p>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="mq"><span>dum hilao ✦ dum hilao ✦ dum hilao ✦ dum hilao ✦ dum hilao ✦ dum hilao ✦&nbsp;</span><span>dum hilao ✦ dum hilao ✦ dum hilao ✦ dum hilao ✦ dum hilao ✦ dum hilao ✦&nbsp;</span></div></div>
+
+<section class="card" style="--cbg:#16120e;--cfg:#ffcf5c">
+  <div class="card-in"><span class="card-n">03</span><h2 class="card-t split">Bachpan</h2><p class="card-e">Growing up</p></div>
+</section>
+
+<!-- 03 BACHPAN -->
+<section id="bachpan" class="chap">
+  <div class="hz-track">
+    <div class="panel" style="--pbg:#ffcf5c">
+      <p class="pword">CHAPPAL</p>
+      <div class="prop prop-chappal" data-svg="chappal"></div>
+      <div class="ptext"><p class="kicker">2015</p><h3 class="split">Chappal gayi.</h3><p>Fourteen pairs, by Ma's count. Nobody was really angry.</p></div>
+    </div>
+    <div class="panel" style="--pbg:#8fd8cc">
+      <p class="pword">PATANG</p>
+      <div class="prop prop-kite" data-svg="kite"></div>
+      <div class="ptext"><p class="kicker">Sankranti, 2016</p><h3 class="split">Patang kati. Laddoo teen gali tak dauda.</h3><p>A kite cut loose. He chased it three streets.</p></div>
+    </div>
+    <div class="panel" style="--pbg:#ff9fb0">
+      <p class="pword">CAKE</p>
+      <div class="prop prop-cake" data-svg="cake"></div>
+      <div class="ptext"><p class="kicker">Pehla janamdin</p><h3 class="split">Cake uska. Plate Mini ki.</h3><p>His first birthday. He ate the cake. She ate off the same plate.</p></div>
+    </div>
+    <div class="panel" style="--pbg:#a9bfff">
+      <p class="pword">DAUD</p>
+      <div class="prop prop-ball" data-svg="ball"></div>
+      <div class="ptext"><p class="kicker">2023</p><h3 class="split">Nau saal. Ghar ka sabse tez, sabse khush sadasya.</h3><p>Nine years. The fastest, happiest one in the house.</p></div>
+    </div>
+  </div>
+  <div class="dog run hz-dog" data-svg="dogStand"></div>
+  <p class="year" aria-hidden="true"><span id="year">2014</span></p>
+</section>
+
+<section class="card" style="--cbg:#4a2f5e;--cfg:#ffd6a5">
+  <div class="card-in"><span class="card-n">04</span><h2 class="card-t split">Vidaai</h2><p class="card-e">The goodbye</p></div>
+</section>
+
+<!-- 04 VIDAAI -->
+<section id="vidaai" class="chap">
+  <div class="sun"></div>
+  <div class="ground dusk"></div>
+  <div class="stage">
+    <div class="st-gate" data-svg="gate"></div>
+    <div class="dog vd-dog" data-svg="dogStand"></div>
+    <div class="auto-wrap vd-auto flip lugged"><div data-svg="auto"></div></div>
+  </div>
+  <div class="story">
+    <p class="kicker">04 · Vidaai</p>
+    <div class="lines">
+      <p class="line">August 2024. Mini ka admission Pune mein hua.<span>August 2024. Mini got into college in Pune.</span></p>
+      <p class="line">Auto aaya. Bag upar bandha. Sabne haath hilaya.<span>The auto came. Bags on the roof. Everyone waved.</span></p>
+      <p class="line">Laddoo ko kisi ne nahi bataya ki wo kal wapas nahi aayegi.<span>Nobody told Laddoo she wasn't coming back tomorrow.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="card" style="--cbg:#1d2b3a;--cfg:#e4ded4">
+  <div class="card-in"><span class="card-n">05</span><h2 class="card-t split">Intezaar</h2><p class="card-e">The wait</p></div>
+</section>
+
+<!-- 05 INTEZAAR -->
+<section id="intezaar" class="chap">
+  <div class="sky"></div>
+  <canvas class="wx" id="seasons"></canvas>
+  <div class="ground wait"></div>
+  <div class="cal" aria-hidden="true"><b>6:00 PM</b><strong id="calday">1</strong><em id="calmon">Aug 2024</em></div>
+  <div class="clock" aria-hidden="true"><i class="hh"></i><i class="mh"></i><b></b></div>
+  <div class="stage">
+    <div class="st-gate big" data-svg="gate"></div>
+    <div class="dog sit iz-dog" data-svg="dogSit"></div>
+  </div>
+  <div class="pages" aria-hidden="true"></div>
+  <div class="story">
+    <p class="kicker">05 · Intezaar</p>
+    <p class="season" id="season">Pehli baarish</p>
+    <div class="lines">
+      <p class="line">Pehli baarish uske bina. Shaam 6 baje, wo gate pe tha.<span>The first monsoon without her. Six o'clock, he was at the gate.</span></p>
+      <p class="line">Patte gire. Wo wahin tha.<span>The leaves fell. He was there.</span></p>
+      <p class="line">Kohre mein gate dikhta nahi tha. Wo phir bhi tha.<span>In the fog you couldn't see the gate. He was still there.</span></p>
+      <p class="line">Holi pe poori gali rang mein thi. Laddoo gate pe.<span>Holi painted the whole lane. Laddoo stayed at the gate.</span></p>
+      <p class="line">Ab uska munh safed ho gaya hai. Kadam dheeme. Shaam 6 baje, phir bhi.<span>His muzzle has gone white. His steps are slow. Six o'clock, still.</span></p>
+    </div>
+  </div>
+  <p class="daycount" aria-hidden="true">Din <span id="days">1</span></p>
+</section>
+
+<div class="marquee m2" aria-hidden="true"><div class="mq"><span>intezaar ✦ intezaar ✦ intezaar ✦ intezaar ✦ intezaar ✦ intezaar ✦&nbsp;</span><span>intezaar ✦ intezaar ✦ intezaar ✦ intezaar ✦ intezaar ✦ intezaar ✦&nbsp;</span></div></div>
+
+<section class="card" style="--cbg:#ffcf5c;--cfg:#2a0f05">
+  <div class="card-in"><span class="card-n">06</span><h2 class="card-t split">Wapsi</h2><p class="card-e">Coming home</p></div>
+</section>
+
+<!-- 06 WAPSI -->
+<section id="wapsi" class="chap">
+  <svg class="lights" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <canvas class="wx" id="festive"></canvas>
+  <div class="ground night"></div>
+  <div class="diyas" aria-hidden="true"></div>
+  <div class="stage">
+    <div class="st-gate" data-svg="gate"></div>
+    <div class="dog sit droop wp-sit" data-svg="dogSit"></div>
+    <div class="dog wp-stand" data-svg="dogStand"></div>
+    <div class="mini no-umb wp-mini" data-svg="mini"></div>
+    <div class="auto-wrap wp-auto"><div class="beam"></div><div data-svg="auto"></div></div>
+  </div>
+  <h2 class="aayi split" aria-label="Wo aayi.">Wo aayi.</h2>
+  <div class="story">
+    <p class="kicker">06 · Wapsi</p>
+    <div class="lines">
+      <p class="line">Diwali. Poori gali mein diye.<span>Diwali. Lamps all down the lane.</span></p>
+      <p class="line">Ek auto ki awaaz. Sabse pehle Laddoo ne suni.<span>The sound of an auto. Laddoo heard it before anyone.</span></p>
+      <p class="line">Gyarah saal pehle ek dum pehli baar hili thi. Uss shaam wo ruki hi nahi.<span>Eleven years ago a tail wagged for the first time. That evening it never stopped.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="thaali">
+  <p class="kicker dark">Dum Hilao</p>
+  <h2 class="split th-h">Har umar ki katori.</h2>
+  <p class="th-sub">Laddoo ne teen alag katoriyan khaayi. Ek pilla, ek jawaan, ek buzurg. Teeno ka pet alag hota hai.<br><span>Laddoo ate from three different bowls in his life. A pup, a grown dog and an old one don't need the same food.</span></p>
+  <div class="packs">
+    <article class="pack" style="--pc:#ffb347;--pc2:#e0661b">
+      <div class="pk">
+        <div class="crimp"></div>
+        <p class="pk-brand">Dum Hilao</p>
+        <h3>Pehla Kaur</h3>
+        <p class="pk-age">Pilla · 2 se 12 mahine</p>
+        <div class="dog pup pk-dog" data-svg="dogStand"></div>
+        <p class="pk-kg">3 kg</p>
+        <i class="sheen"></i>
+      </div>
+      <p class="pk-note">Chhote daant ke liye chhote daane. Chicken, chawal, dahi.<span>Small kibble for small teeth.</span></p>
+    </article>
+    <article class="pack" style="--pc:#7fd1c7;--pc2:#1f7a6a">
+      <div class="pk">
+        <div class="crimp"></div>
+        <p class="pk-brand">Dum Hilao</p>
+        <h3>Roz ka Saath</h3>
+        <p class="pk-age">Jawaan · 1 se 7 saal</p>
+        <div class="dog pk-dog" data-svg="dogStand"></div>
+        <p class="pk-kg">6 kg</p>
+        <i class="sheen"></i>
+      </div>
+      <p class="pk-note">Roz teen gali daudne waalon ke liye. Chicken, chawal, kaddu.<span>For the ones who run three streets a day.</span></p>
+    </article>
+    <article class="pack" style="--pc:#c9b8ff;--pc2:#5b45a8">
+      <div class="pk">
+        <div class="crimp"></div>
+        <p class="pk-brand">Dum Hilao</p>
+        <h3>Dheere Dheere</h3>
+        <p class="pk-age">Buzurg · 7 saal ke baad</p>
+        <div class="dog old pk-dog" data-svg="dogStand"></div>
+        <p class="pk-kg">3 kg</p>
+        <i class="sheen"></i>
+      </div>
+      <p class="pk-note">Naram daane, kam calorie. Unke liye jo ab gate tak dheere jaate hain.<span>Softer, lighter, for the slow walk to the gate.</span></p>
+    </article>
+  </div>
+  <button class="buy" type="button">Katori bharo</button>
+</section>
+
+<!-- THE HONEST PART -->
+<section id="sach">
+  <p class="kicker">Sach baat</p>
+  <p class="sach-big split-words">Koi bhi pack, hamara bhi, aapke vet ki salah se bada nahi hai. Agar vet kehta hai ghar ka dal-chawal theek hai, toh wahi dijiye.</p>
+  <p class="sach-en">No pack, ours included, outranks your vet. If your vet says home-cooked dal-chawal is fine, give that and skip us.</p>
+  <p class="sach-big small split-words">Laddoo ek indie tha. Agla Laddoo kisi dukaan mein nahi, aapki gali mein baitha hai.</p>
+  <p class="sach-en">Laddoo was an indie. The next one isn't in a shop. He's on your street.</p>
+  <p class="sach-last">Aur koi khaana intezaar kam nahi karta. <em>Ghar jaldi aaiye.</em></p>
+</section>
+
+<footer class="foot">
+  <div class="foot-in">
+    <h2>A concept site, not a shop</h2>
+    <p>Dum Hilao is a made-up brand and Laddoo is a made-up dog. <a href="https://scaleqode.com/?ref=dumhilao" target="_blank" rel="noopener">Scaleqode</a> built this page to show what a product site can do when the page itself tells the story.</p>
+    <p>Everything you saw moving is drawn in code: the rain, the bowl filling, the seasons, the lamps. No video, no photos, no stock art.</p>
+    <a class="cta" href="https://scaleqode.com/contact?ref=dumhilao" target="_blank" rel="noopener">Want one for your brand? Talk to Scaleqode</a>
+  </div>
+</footer>
+
+</main>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
